@@ -53,8 +53,15 @@ using HttpClient client = new();
 // Initialize the SQLite database.
 // --------------------------------------------------
 
-using SqliteConnection db =
-    new("Data Source=geomag.db");
+string databasePath =
+    Environment.GetEnvironmentVariable("GEOMAG_DB_PATH")
+    ?? "geomag.db";
+
+using SqliteConnection db = new(
+    new SqliteConnectionStringBuilder
+    {
+        DataSource = databasePath
+    }.ToString());
 
 db.Open();
 

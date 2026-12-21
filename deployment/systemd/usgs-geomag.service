@@ -6,4 +6,4 @@ Wants=network-online.target
 [Service]
 Type=oneshot
 WorkingDirectory=/root/usgs-geomag-collector
-ExecStart=/usr/bin/dotnet run --project /root/usgs-geomag-collector
+ExecStart=/usr/bin/dotnet run --project /root/usgs-geomag-collector/collector/usgs-geomag-collector.csproj

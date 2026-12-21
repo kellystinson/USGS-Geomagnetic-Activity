@@ -2,103 +2,177 @@
 
 ## Project Overview
 
-This project collects and analyzes geomagnetic field measurements from three USGS observatories located at different latitudes:
+This project collects, stores, and analyzes geomagnetic field measurements from three USGS observatories at different latitudes:
 
 - Barrow (BRW), Alaska
 - Boulder (BOU), Colorado
 - San Juan (SJG), Puerto Rico
 
-The objective is to compare short-term changes in Earth's magnetic field across these locations and investigate how geomagnetic activity differs by latitude.
+The objective is to investigate short-term changes in Earth's magnetic field and compare geomagnetic activity across different latitudes.
+
+The project was developed as part of the Computing Technology and Software Development bachelor's degree program at Valencia College.
+
+## Project Presentation
+
+The final project presentation includes an overview of the
+application, research methodology, statistical findings,
+and a demonstration of the implementation.
+
+[![Watch the USGS Geomagnetic Activity Analysis presentation](https://img.youtube.com/vi/EGuEReUJCRs/hqdefault.jpg)](https://youtu.be/EGuEReUJCRs)
+
+[Watch the full presentation on YouTube](https://youtu.be/EGuEReUJCRs)
+
+## Project Components
+
+| Component     | Description                                                                          |
+| ------------- | ------------------------------------------------------------------------------------ |
+| `collector/`  | C# application that retrieves hourly batches of one-minute geomagnetic measurements. |
+| `backfill/`   | C# application that recovers missing historical measurements.                        |
+| `analysis/`   | Python scripts, statistical tables, charts, and research findings.                   |
+| `data/`       | Original exported datasets used for analysis.                                        |
+| `deployment/` | Systemd service and timer configurations for automated collection.                   |
 
 ## Technologies Used
 
-- **C# / .NET:** Console application for retrieving and processing data.
-- **USGS Geomagnetism API:** Source of geomagnetic measurements.
-- **JSON:** Format used for API responses.
-- **SQLite:** Database for storing collected measurements.
-- **Ubuntu Linux:** Operating system hosting the application.
-- **DigitalOcean:** Cloud infrastructure.
-- **systemd:** Automates hourly data collection.
-- **SQL:** Queries used to analyze the collected measurements.
+- C# and .NET 10
+- USGS Geomagnetism API
+- JSON
+- SQLite and SQL
+- Python, pandas, NumPy, and Matplotlib
+- Ubuntu Linux
+- DigitalOcean
+- systemd
+- Git and GitHub
 
-## Implementation
+## Data Collection
 
-The application:
+The collector:
 
 1. Calculates the most recently completed UTC hour.
-2. Requests measurements from three USGS observatories.
-3. Retrieves X, Y, Z, and F measurements at one-minute intervals.
-4. Converts JSON responses into C# objects.
-5. Validates station identifiers and measurement arrays.
-6. Stores measurements in SQLite using transactions.
-7. Prevents duplicate records using a composite primary key.
-8. Preserves missing measurements as NULL values.
+2. Requests X, Y, Z, and F measurements at one-minute intervals.
+3. Deserializes and validates API responses.
+4. Stores measurements in SQLite using transactions.
+5. Prevents duplicate records using a composite primary key.
+6. Preserves missing measurements as NULL values.
 
-A systemd timer runs the application automatically every hour.
+The original deployment used a systemd timer to run the collector automatically every hour.
+
+The backfill application was developed to recover historical observations and fill gaps identified in the collected data.
 
 ## Database Structure
 
 The SQLite database contains a table named `GeomagReadings`.
 
-| Column | Description |
-|---|---|
-| StationCode | Observatory identifier |
-| TimestampUtc | UTC measurement timestamp |
-| DataType | USGS data classification |
-| X | Magnetic field X component |
-| Y | Magnetic field Y component |
-| Z | Magnetic field Z component |
-| F | Total magnetic field intensity |
+| Column       | Description                    |
+| ------------ | ------------------------------ |
+| StationCode  | Observatory identifier         |
+| TimestampUtc | UTC measurement timestamp      |
+| DataType     | USGS data classification       |
+| X            | Magnetic field X component     |
+| Y            | Magnetic field Y component     |
+| Z            | Magnetic field Z component     |
+| F            | Total magnetic field intensity |
 
-The primary key consists of StationCode, TimestampUtc, and DataType.
+The composite primary key consists of `StationCode`, `TimestampUtc`, and `DataType`.
 
-## Collected Data
+The live SQLite database is excluded from version control.
 
-As of October 25, 2026, the database contained 113,049 records across the three observatories, covering September 11 through October 23, 2026.
+## Datasets
 
-The `data` directory contains a CSV sample of measurements collected on October 18, 2026.
+- `data/geomagnetic_sample_2026-10-18.csv` — 4,320 timestamped records.
+- `data/october_2026.csv` — 133,920 records used in the final October analysis.
 
-**Sample:** `data/geomagnetic_sample_2026-10-18.csv`
+Original source values and missing measurements are preserved in the exported datasets.
 
-The sample includes 4,320 timestamped records. Some measurements contain missing values because the USGS API does not always provide complete data.
+## Building the C# Applications
 
-The live SQLite database is excluded from the repository.
+Requires the .NET 10 SDK.
 
-## Running the Application
+From the repository root:
 
-The application requires the .NET SDK and access to the USGS Geomagnetism API.
+```bash
+dotnet build collector/usgs-geomag-collector.csproj
+dotnet build backfill/usgs-geomag-backfill.csproj
+```
 
-From the project directory:
+## Running the Collector
 
-`dotnet restore`
+```bash
+dotnet run --project collector/usgs-geomag-collector.csproj
+```
 
-`dotnet run`
+The collector creates or opens `geomag.db` in the current working directory.
 
-The application creates or opens `geomag.db` in its working directory.
+An alternative database location can be specified using the `GEOMAG_DB_PATH` environment variable.
 
-The hourly systemd timer is configured separately on the Ubuntu server.
+## Running the Backfill Application
 
-## Data Analysis
+```bash
+dotnet run --project backfill/usgs-geomag-backfill.csproj
+```
 
-SQL queries are used to examine:
+The backfill application requires an existing, initialized SQLite database. Its configured date range reflects the historical recovery performed during the original project.
 
-- Data completeness across observatories.
+Review the date range in `backfill/Program.cs` before running it for a different period.
+
+## Reproducing the Python Analysis
+
+From the repository root:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r analysis/requirements.txt
+
+python analysis/analyze_october.py \
+    --input data/october_2026.csv \
+    --output analysis/regenerated
+```
+
+The analysis generates statistical tables, charts, data quality assessments, and a results report without modifying the original dataset.
+
+## Research Findings
+
+The analysis examines:
+
+- Daily magnetic field variability across observatories.
+- Differences in geomagnetic activity by latitude.
 - Minute-to-minute magnetic field changes.
-- Average and maximum changes at each observatory.
-- Differences in geomagnetic activity across latitudes.
+- Geomagnetic storm activity.
+- Data completeness and potential measurement inconsistencies.
+
+Detailed methodology, findings, and limitations are available in [Analysis Results](analysis/RESULTS.md).
+
+The original charts and statistical tables are available in the `analysis/figures/` and `analysis/tables/` directories.
 
 ## Technical Challenges
 
-Challenges encountered during development include:
-
 - Handling incomplete API responses and missing measurements.
-- Identifying and recovering gaps in historical data.
+- Recovering gaps in historical data.
 - Preventing duplicate database records.
 - Maintaining automated hourly collection.
-- Investigating HTTP 404 errors from the USGS endpoint beginning October 23, 2026.
+- Investigating potential measurement inconsistencies.
+- Ensuring reproducible statistical analysis.
+
+## Deployment
+
+The original Ubuntu deployment configuration is preserved in `deployment/systemd/`.
+
+Review installation paths, database location, and service account permissions before deploying to another server.
+
+## Project Validation
+
+- Both C# applications compile successfully with .NET 10.
+- The Python analysis was reproduced using the original October dataset.
+- Regenerated statistical tables matched the original tables exactly.
+- The archived SQLite database passed its integrity check.
 
 ## Data Source
 
 U.S. Geological Survey (USGS), Geomagnetism Program.
 
 https://www.usgs.gov/programs/geomagnetism
+
+## Author
+
+Kelly Stinson

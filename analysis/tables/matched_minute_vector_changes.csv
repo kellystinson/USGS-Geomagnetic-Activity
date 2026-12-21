@@ -1,0 +1,4 @@
+StationCode,MatchedTransitions,MeanMinuteVectorChange_nT,MedianMinuteVectorChange_nT,P95MinuteVectorChange_nT,P99MinuteVectorChange_nT,MaxMinuteVectorChange_nT
+BOU,41467,0.6555,0.4043,1.9261,4.2538,38.2023
+BRW,41467,13.0205,5.8333,45.8476,116.3526,1243.3216
+SJG,41467,0.2950,0.1937,0.7483,1.6617,81.3249

@@ -1,0 +1,10 @@
+[Unit]
+Description=Run USGS Geomagnetic Data Collector Hourly
+
+[Timer]
+OnCalendar=hourly
+Persistent=true
+Unit=usgs-geomag.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,9 @@
+[Unit]
+Description=USGS Geomagnetic Data Collector
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/root/usgs-geomag-collector
+ExecStart=/usr/bin/dotnet run --project /root/usgs-geomag-collector

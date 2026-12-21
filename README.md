@@ -19,7 +19,6 @@ application, research methodology, statistical findings,
 and a demonstration of the implementation.
 
 [![Watch the USGS Geomagnetic Activity Analysis presentation](https://img.youtube.com/vi/EGuEReUJCRs/hqdefault.jpg)](https://youtu.be/EGuEReUJCRs)
-
 [Watch the full presentation on YouTube](https://youtu.be/EGuEReUJCRs)
 
 ## Project Components

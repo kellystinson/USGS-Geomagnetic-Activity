@@ -21,7 +21,7 @@ and a demonstration of the implementation.
 <p align="center">
 [![Watch the USGS Geomagnetic Activity Analysis presentation](https://img.youtube.com/vi/EGuEReUJCRs/hqdefault.jpg)](https://youtu.be/EGuEReUJCRs)<br/>
 [Watch the full presentation on YouTube](https://youtu.be/EGuEReUJCRs)
-</p>p>
+</p>
 
 ## Project Components
 

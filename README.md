@@ -11,17 +11,20 @@ This project collects, stores, and analyzes geomagnetic field measurements from 
 The objective is to investigate short-term changes in Earth's magnetic field and compare geomagnetic activity across different latitudes.
 
 The project was developed as part of the Computing Technology and Software Development bachelor's degree program at Valencia College.
-
 ## Project Presentation
 
 The final project presentation includes an overview of the
 application, research methodology, statistical findings,
 and a demonstration of the implementation.
 
-<p align="center">
-[![Watch the USGS Geomagnetic Activity Analysis presentation](https://img.youtube.com/vi/EGuEReUJCRs/hqdefault.jpg)](https://youtu.be/EGuEReUJCRs)<br/>
+<div align="center">
+
+[![Watch the USGS Geomagnetic Activity Analysis presentation](https://img.youtube.com/vi/EGuEReUJCRs/hqdefault.jpg)](https://youtu.be/EGuEReUJCRs)
+
 [Watch the full presentation on YouTube](https://youtu.be/EGuEReUJCRs)
-</p>
+
+</div>
+
 
 ## Project Components
 
